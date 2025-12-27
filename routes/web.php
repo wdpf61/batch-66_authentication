@@ -4,6 +4,7 @@ use App\Http\Controllers\ClassnameController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -38,7 +39,7 @@ Route::get("/student/update/{id}/{name}", [StudentController::class, 'update']);
 Route::get("/student/delete/{id}", [StudentController::class, 'delete']);
 
 
-Route::prefix("customer")->controller(CustomerController::class)->group(function () {
+Route::prefix("customer")->controller(CustomerController::class)->middleware("auth")->group(function () {
     Route::get("/", "index");
     Route::get("create", "create");
     Route::post("save", "save");
@@ -66,3 +67,7 @@ Route::fallback(function () {
 //   php artisan make:controller StudentController
 
 // user  ->  request  ->  controller -> model    -> database
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

@@ -75,6 +75,7 @@ composer require laravel/ui
 php artisan ui bootstrap --auth
 npm install
 npm run dev
+npm run build
 
 
 composer require laravel/breeze --dev
