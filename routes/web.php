@@ -4,6 +4,7 @@ use App\Http\Controllers\ClassnameController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\UserController;
+use App\Http\Middleware\AdminMiddleware;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -59,7 +60,7 @@ Route::prefix("system")->group(function () {
 });
 
 Route::get("class", [ClassnameController::class,"index"]);
-
+// Route::get("class", [ClassnameController::class,"index"])->middleware(["auth", "admin"]);
 
 Route::fallback(function () {
     return "404 No Route matched";
